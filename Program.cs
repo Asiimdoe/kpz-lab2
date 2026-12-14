@@ -3,6 +3,7 @@ using Lab2.Task1_FactoryMethod;
 using Lab2.Task2_AbstractFactory;
 using Lab2.Task3_Singleton;
 using Lab2.Task4_Prototype;
+using Lab2.Task5_Builder;
 
 Console.OutputEncoding = Encoding.UTF8;
 
@@ -10,6 +11,7 @@ RunTask1();
 RunTask2();
 RunTask3();
 RunTask4();
+RunTask5();
 
 static void RunTask1()
 {
@@ -17,7 +19,7 @@ static void RunTask1()
 
     SubscriptionCreator web = new WebSite("PROMO10");
     SubscriptionCreator mobile = new MobileApp("iOS");
-    SubscriptionCreator manager = new ManagerCall("Ірина");
+    SubscriptionCreator manager = new ManagerCall("Максим");
 
     var sub1 = web.CreateSubscription("domestic");
     sub1.PrintInfo();
@@ -30,6 +32,7 @@ static void RunTask1()
 
     Console.WriteLine();
 }
+
 static void RunTask2()
 {
     Console.WriteLine("--- Завдання 2 (Абстрактна фабрика) ---");
@@ -52,6 +55,7 @@ static void RunTask2()
 
     Console.WriteLine();
 }
+
 static void RunTask3()
 {
     Console.WriteLine("--- Завдання 3 (Singleton) ---");
@@ -114,5 +118,22 @@ static void RunTask4()
     Console.WriteLine($"\nRoot ReferenceEquals: {ReferenceEquals(grandParent, clonedFamily)}");
     Console.WriteLine($"Child[0] ReferenceEquals: {ReferenceEquals(grandParent.Children[0], clonedFamily.Children[0])}");
     Console.WriteLine($"Grandchild ReferenceEquals: {ReferenceEquals(grandParent.Children[0].Children[0], clonedFamily.Children[0].Children[0])}");
+    Console.WriteLine();
+}
+
+static void RunTask5()
+{
+    Console.WriteLine("--- Завдання 5 (Builder) ---");
+
+    var director = new CharacterDirector();
+    var heroBuilder = new HeroBuilder();
+    var enemyBuilder = new EnemyBuilder();
+
+    var hero = director.CreateDreamHero(heroBuilder);
+    var enemy = director.CreateArchEnemy(enemyBuilder);
+
+    hero.PrintInfo();
+    Console.WriteLine();
+    enemy.PrintInfo();
     Console.WriteLine();
 }
